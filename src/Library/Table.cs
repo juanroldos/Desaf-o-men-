@@ -5,6 +5,7 @@
 //------------------------------------------------------------------------------
 
 using System.Collections;
+using System.Collections.Concurrent;
 
 namespace Ucu.Poo.Restaurant
 {
@@ -15,6 +16,30 @@ namespace Ucu.Poo.Restaurant
     {
         private ArrayList order = new ArrayList();
 
+        public int Number { get; }
+        
+        public Table(int number)
+        {
+            this.Number = number;
+        }
+
+        public bool IsOccupied { get; private set; }
+
+        public void Occupy()
+        {
+            this.IsOccupied = true;
+        }
+
+        public void Free()
+        {
+            this.IsOccupied = false;
+            this.order.Clear();
+        }
+
+        public void AddToOrder(Dish dish)
+        {
+            this.order.Add(dish);
+        }
         public bool HasOrders()
         {
             return this.order.Count > 0;
