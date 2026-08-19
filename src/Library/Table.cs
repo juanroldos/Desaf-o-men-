@@ -30,6 +30,7 @@ namespace Ucu.Poo.Restaurant
             this.IsOccupied = true;
         }
 
+
         public void Free()
         {
             this.IsOccupied = false;
