@@ -11,5 +11,18 @@ namespace Ucu.Poo.Restaurant
     /// </summary>
     public class Dish
     {
+        private string name;
+        private int price;
+        private bool isVegetarian;
+
+        public Dish(string name, int price, bool isVegetarian)
+        {
+            this.name = name;
+            this.price = price;
+            this.isVegetarian = isVegetarian;
+        }
+        public string Name { get { return name; } }
+        public int Price { get { return price; } }
+        public bool IsVegetarian { get { return isVegetarian; } }
     }
 }
